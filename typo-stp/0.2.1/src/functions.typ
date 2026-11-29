@@ -2,6 +2,8 @@
 
 // функция листинга файла
 #let source-text(path, name) = {
+  v(line-height, weak: true)
+
   // чтение содержимого файла
 
   let file-content = read(path)
@@ -76,8 +78,6 @@
 
     // Добавление подписи типа приложения и его названия 
     align(center)[ * (#type) \ #name * ]
-
-    v(1.0em, weak: true)
   }
 )
 
