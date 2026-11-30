@@ -1,4 +1,4 @@
-#import "@preview/typo-stp:0.2.1": introduction, abclist, explanation, eq
+#import "@preview/typo-stp:0.3.0": introduction, abclist, explanation, eq
 
 // кроме "Введения" есть еще 
 // #abstract -- реферат

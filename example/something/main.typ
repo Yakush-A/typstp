@@ -1,5 +1,5 @@
 // Импорт пакета
-#import "@preview/typo-stp:0.2.1": *
+#import "@preview/typo-stp:0.3.0": *
 
 // Установка СТП-шных стилей для элементов
 #show: template
