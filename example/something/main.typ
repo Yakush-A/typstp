@@ -1,5 +1,5 @@
 // Импорт пакета
-#import "@preview/typo-stp:0.2.0": *
+#import "@preview/typo-stp:0.2.1": *
 
 // Установка СТП-шных стилей для элементов
 #show: template
@@ -72,4 +72,13 @@
   "Наиболее секретный DeepSeek API, никто вообще не в курсе, что это"
 )
 #include "appendix.typ"
+
+#appendix(
+  "обязательное",
+  "Демонстрация рисунков без названия"
+)
+#figure(image("обрезанный-deepseek-API-1.jpg", width: 100%))
+#figure-sheet(2, 
+  image("обрезанный-deepseek-API-2.jpg", width: 100%)
+)
 

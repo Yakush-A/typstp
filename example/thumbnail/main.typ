@@ -1,4 +1,4 @@
-#import "@preview/typo-stp:0.2.0": *
+#import "@preview/typo-stp:0.2.1": *
 
 #show: template
 
@@ -19,7 +19,7 @@
 #figure(
   caption: [Секретный DeepSeek API],
   image(
-    "секретный-deepseek-API.png",
+    "assets/секретный-deepseek-API.png",
     width: 60%,
   ),
 )
@@ -40,6 +40,6 @@ $ K = F C^2 $
     table.header([Шаблон Typst], [СТП БГУИР], [Версия шаблона]),
     [Да],
     [Почти],
-    [0.2.0],
+    [0.2.1],
   ),
 )
