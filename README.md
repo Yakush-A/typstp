@@ -1,5 +1,10 @@
 # Проект представляет собой шаблон Typst для оформления работ в соответствии [СТП БГУИР 01-2024](https://bsuir.by/m/12_100229_1_185586.pdf)
 
+---
+## Также рекомендую проект [bsuir_typst](https://github.com/artemious3/bsuir_typst) 
+---
+
+
 ## На данный момент реализованы:
 - Общие положения;
 - Содержание;
@@ -91,7 +96,7 @@ git clone git@github.com:Yakush-A/typstp.git path/to/repo
 
 mkdir -p ~/.local/share/typst/packages/preview
 
-ln -s path/to/repo/typo-stp ~/.local/share/typst/packages/preview/typo-stp
+ln -s /full/path/to/repo/typo-stp ~/.local/share/typst/packages/preview/typo-stp
 ```
 
 Для проверки правильности установки попробуйте инициализировать актуальную
@@ -141,7 +146,4 @@ typst init @preview/typo-stp:[Актуальная версия из ./typo-stp]
 их лицензиями я разместить здесь не могу.
 
 В общем, если у Вас есть какие-то идеи по улучшению скилла - я только за.
-
----
-## Также рекомендую проект [bsuir_typst](https://github.com/artemious3/bsuir_typst) 
 

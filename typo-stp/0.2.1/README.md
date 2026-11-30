@@ -21,14 +21,26 @@ BSUIR Enterprise Standard formatting requirements.
 ## Usage
 Import the template package at the beginning of your document and apply show rule:
 ```typst
-#import "@preview/typo-stp:0.2.0": *
+#import "@preview/typo-stp:0.2.1": *
 
 #show: template
 ```
 
+Or with some extra settings:
+```typst
+#import "@preview/typo-stp:0.2.1": *
+
+#show: template.with(
+  word-like: true,              // Set text leading like "1.0" in MS Mord
+  hyphenate: false,             // Disable hyphenation in whole document
+  outline-title-16pt: true,     // Set outline title size to 16pt
+  TNR-math: true                // Force enable Times New Roman for equations
+)
+```
+
 For example:
 ```typst
-#import "@preview/typo-stp:0.2.0": *
+#import "@preview/typo-stp:0.2.1": *
 
 #show: template
 
@@ -92,13 +104,11 @@ $ x^2 + y^2 = z^2 $
   "Code listing"
 ) <code-listing-appendix>
 
-#source-code(
+#source-text(
   path("path/to/file"),
   "Displayed name"
 )
 ```
-
-See [example documents](https://github.com/Yakush-A/typstp/tree/main/example) for more complete examples.
 
 ## Current limitations
 Some parts of STP 01-2024 are not fully implemented yet:
@@ -107,3 +117,4 @@ Some parts of STP 01-2024 are not fully implemented yet:
 - Bibliography styling may still be incomplete;
 - Equations formatting;
 - Some edge cases like continuous numbering for images, tables, equations. 
+
