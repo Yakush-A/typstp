@@ -3,7 +3,12 @@
 
 Использование:
   check.py --type diploma|course|lab|other [--strict] main.typ [package-path]
-           [--font-path DIR ...] [--pdf OUT.pdf] [--words FILE] [--no-spell]
+           [--root DIR] [--font-path DIR ...] [--pdf OUT.pdf] [--words FILE] [--no-spell]
+
+  --root DIR  корень проекта для typst compile/query (как `typst --root`). По умолчанию
+              каталог входного файла. Нужен, если документ читает файлы вне него,
+              например листинг #source-text(path("../../project/src/main.cpp"), ...);
+              без --root Typst отвечает "would escape the project root".
 
 Типы документов:
   diploma  дипломный проект/работа: все проверки, включая объёмы (раздел 1 СТП)
@@ -185,8 +190,10 @@ def check_fonts_after(pdf, termes):
 # --------------------------------------------------------------------------
 # Typst: компиляция и запросы
 # --------------------------------------------------------------------------
-def typst_args(pkg, font_args):
+def typst_args(pkg, font_args, root=None):
     a = []
+    if root:
+        a += ["--root", root]
     if pkg:
         a += ["--package-path", pkg]
     return a + font_args
@@ -541,7 +548,14 @@ SRC_LINT = [
 ]
 
 
-def collect_sources(main):
+def resolve_path(base_file, ref, root):
+    """Путь из Typst-кода: «/x» отсчитывается от корня проекта, остальные от файла."""
+    if ref.startswith("/") and root:
+        return os.path.normpath(os.path.join(root, ref.lstrip("/")))
+    return os.path.normpath(os.path.join(os.path.dirname(base_file), ref))
+
+
+def collect_sources(main, root=None):
     seen, order, stack = set(), [], [os.path.abspath(main)]
     while stack:
         p = stack.pop()
@@ -551,13 +565,13 @@ def collect_sources(main):
         order.append(p)
         txt = open(p, encoding="utf-8", errors="replace").read()
         for m in re.finditer(r'#?include\s*\(?\s*"([^"]+\.typ)"', txt):
-            stack.append(os.path.normpath(os.path.join(os.path.dirname(p), m[1])))
+            stack.append(resolve_path(p, m[1], root))
     return order
 
 
-def lint_sources(main):
+def lint_sources(main, root=None):
     R.section("исходники .typ")
-    files = collect_sources(main)
+    files = collect_sources(main, root)
     bib_path = None
     keys = []
     for p in files:
@@ -570,7 +584,7 @@ def lint_sources(main):
                 R.warn(f"{rel}: {msg} ({len(hits)} раз)")
         m = re.search(r'bibliography\(\s*"([^"]+)"', raw)
         if m:
-            bib_path = os.path.normpath(os.path.join(os.path.dirname(p), m[1]))
+            bib_path = resolve_path(p, m[1], root)
             if bib_path.lower().endswith(".bib"):
                 R.warn(f"{rel}: источники в .bib: часть случаев (4+ авторов, коллективный автор, «В 2 т.», газета) "
                        "через него не работает; используйте Hayagriva (.yml)")
@@ -754,6 +768,7 @@ def main():
     ap.add_argument("package", nargs="?", default=os.environ.get("TYPST_PACKAGE_PATH"))
     ap.add_argument("--type", choices=["diploma", "course", "lab", "other"], default=None)
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--root", help="корень проекта для typst (--root); по умолчанию каталог входного файла")
     ap.add_argument("--font-path", action="append", default=[])
     ap.add_argument("--pdf", help="сохранить собранный PDF")
     ap.add_argument("--words", help="файл со словарём проекта для орфографии")
@@ -768,13 +783,20 @@ def main():
         R.note("тип документа не указан (--type diploma|course|lab|other): выполнены только общие проверки")
     else:
         print(f"тип документа: {dtype}")
+    root = os.path.abspath(a.root) if a.root else None
+    if root and not os.path.isdir(root):
+        print(f"--root: каталог не найден: {root}", file=sys.stderr)
+        sys.exit(2)
+    if root and not os.path.abspath(a.input).startswith(root.rstrip(os.sep) + os.sep):
+        print(f"--root {root} не содержит входной файл {a.input}: Typst откажется его компилировать", file=sys.stderr)
+        sys.exit(2)
     words_file = a.words or os.path.join(os.path.dirname(os.path.abspath(a.input)), ".typstp-words.txt")
 
     with tempfile.TemporaryDirectory(prefix="typstp-check.") as tmp:
         font_args, reliable, proxy, termes = check_fonts_before(a.font_path, tmp)
-        targs = typst_args(a.package, font_args)
+        targs = typst_args(a.package, font_args, root)
         pdf = os.path.join(tmp, "main.pdf")
-        files, bib = lint_sources(a.input)
+        files, bib = lint_sources(a.input, root)
         data = lint_yaml_entries(bib, dtype)
         compile_doc(a.input, pdf, targs)
         check_fonts_after(pdf, termes)

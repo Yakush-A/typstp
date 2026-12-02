@@ -96,8 +96,15 @@ Read only the references needed for the change:
 Run the checker after material edits and before reporting the work as done:
 
 ```bash
-bash assets/check.sh --type diploma|course|lab|other [--strict] main.typ [package-path]
+bash assets/check.sh --type diploma|course|lab|other [--strict] [--root DIR] main.typ [package-path]
 ```
+
+If the document reads files outside the directory of `main.typ` (for example a
+listing `#source-text(path("../../project/src/file.cpp"), ...)`), pass
+`--root DIR` with the project root, exactly like `typst --root`; without it
+Typst stops with «would escape the project root». The root must contain
+`main.typ`. Paths starting with `/` in `#include` and `#bibliography` are
+resolved from that root.
 
 Always pass `--type`; ask the user for it if unknown. Sections 2–3 of the СТП
 checks run for every type. Section 1 checks (introduction ≤ 2 pages,
