@@ -537,6 +537,8 @@ pdftotext -layout main.pdf - | grep -nE "Рисунок|Таблица|Прод�
 bash /path/to/typstp-skill/assets/check.sh --type course main.typ
 # с локальным пакетом и строгим кодом выхода:
 bash /path/to/typstp-skill/assets/check.sh --type lab --strict main.typ /tmp/typst-packages
+# документ читает файлы вне своего каталога (листинг из соседнего проекта):
+bash /path/to/typstp-skill/assets/check.sh --type course --root ../.. main.typ
 ```
 
 Что проверяется, зависимости и работа со словарём проекта — в `SKILL.md`, раздел
