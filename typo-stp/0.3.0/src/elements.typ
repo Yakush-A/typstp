@@ -64,11 +64,13 @@
     // посередине, тут устанавливается
     // в нужное место
     footer: context {
-      place(
-        bottom + right,
-        dy: -1cm + right-leading,
-        counter(page).display(),
-      )
+      if page.numbering != none {
+        place(
+          bottom + right,
+          dy: -1cm + right-leading,
+          counter(page).display(),
+        )
+      }
     }
   )
 
