@@ -197,6 +197,3 @@
   equation
 )
 
-// Взятая у bsuir_typst ведомость документов
-#import "list-of-documents.typ": listOfDocuments, lod
-

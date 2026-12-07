@@ -2,23 +2,8 @@
 // Взято у github.com/artemious3/bsuir_typst
 // -----------------------------------------
 
-#import table: cell
+#import "footer-tables.typ": *
 
-#let left-cell(body) = cell(align: left)[#pad(left: 5pt)[#body]]
-#let left-footer-cell(body) = cell(align: left)[#pad(left: 1pt)[#body]]
-
-#let right-label(content) = align(
-  right,
-  pad(right: 10pt, top: 3pt, text(size: 12pt, content))
-)
-
-#let empty() = {
-  ([], [], [], [])
-}
-
-#let section(title) = {
-  ([], [], cell(align: center + horizon, underline(offset: 1.5pt)[#title]), [])
-}
 
 #let doc(code, name-lines, note) = {
   let cells = ()
@@ -39,9 +24,14 @@
   int(total-cells / 4)
 }
 
+#let section(title) = {
+  ([], [], cell(align: center + horizon, underline(offset: 1.5pt)[#title]), [])
+}
+
+
 #let leftTable(config) = table(
-  columns: (14pt, 19pt),
-  rows: (153pt, 153pt, 108pt, 88pt, 65pt, 66pt, 86pt, 1fr),
+  columns: (5mm, 5mm),
+  rows: (55mm, 55mm, 38.1mm, 31mm, 22.9mm, 23.3mm, 30.3mm, 1fr),
   align: center + horizon,
   stroke: 2pt,
   text(size: 10pt, rotate(-90deg, reflow: true)[Перв. примен.]),
@@ -73,7 +63,7 @@
   let total-rows = 30
 
   let content = (
-    cell(rowspan: 2, stroke: 2pt, text(size: 12pt, rotate(-90deg)[Зона])),
+    cell(rowspan: 2, stroke: 2pt, text(size: 12pt, rotate(-90deg)[])),
     cell(rowspan: 2, stroke: 2pt, text(size: 15pt)[Обозначение]),
     cell(rowspan: 2, stroke: 2pt, text(size: 15pt)[Наименование]),
     cell(rowspan: 2, stroke: 2pt, text(size: 14pt)[Дополнительные сведения]),
@@ -95,7 +85,7 @@
   let remaining-rows = total-rows - used-rows
 
   table(
-    columns: (22pt, 1fr, 1.1fr, 0.6fr),
+    columns: (0pt, 1fr, 1.1fr, 0.6fr),
     rows: (1fr,) * total-rows,
     align: center + horizon,
     stroke: (x, y) => {
@@ -113,70 +103,6 @@
   )
 }
 
-#let footerTable(config) = {
-  text(size: 10pt, table(
-  columns: (0.65fr, 0.8fr, 2fr, 1.3fr, 0.8fr, 6fr, 0.43fr, 0.43fr, 0.43fr, 1.3fr, 1.3fr),
-  rows: (1fr,) * 8,
-  align: center + horizon,
-  stroke: (x, y) => {
-    if x in range(5) {
-      let top-width = if y in (1, 4, 5, 6, 7) { 1pt } else { 2pt }
-      (left: 2pt, right: 2pt, top: top-width, bottom: 2pt)
-    } else {
-      2pt
-    }
-  },
-
-  [], [], [], [], [],
-  cell(colspan: 6, rowspan: 3, text(size: 20pt, [#config.doc-number])),
-  //row
-
-  [], [], [], [], [],
-  //row
-
-  [Изм.], [Лист], [№ докум.], [Подп.], [Дата],
-  //row
-
-  cell(colspan: 2, left-footer-cell[Разраб.]), 
-  left-footer-cell[#config.developer], 
-  [], 
-  [], 
-  cell(rowspan: 5, text(size: 10pt, [#upper(config.title.join(linebreak())) \ #text(size:12pt)[#config.doc-type]])), 
-  cell(colspan: 3)[Лит.], 
-  [Лист], 
-  [Листов],
-  //row
-
-  cell(colspan: 2, left-footer-cell[Пров.]), 
-  left-footer-cell[#config.reviewer], 
-  [], 
-  [], 
-  [], 
-  [#config.lit], 
-  [], 
-  [#config.current-page], 
-  [#config.total-pages],
-  //row
-
-  cell(colspan: 2)[], 
-  [], 
-  [], 
-  [], 
-  cell(colspan: 5, rowspan: 3, text(size: 12pt, [#config.department \ группа #config.group])),
-  //row
-
-  cell(colspan: 2, left-footer-cell[Н.контр.]), 
-  left-footer-cell[#config.norm-control], 
-  [], 
-  [],
-  //row
-
-  cell(colspan: 2, left-footer-cell[Утв.]), 
-  left-footer-cell[#config.approver], 
-  [], 
-  [],
-  ))
-}
 
 #let listOfDocuments(
   main-table-config: (:),
@@ -184,8 +110,9 @@
   footer-table-config: (:),
 ) = {
   page(
-    paper: "a4",
-    margin: (left: 10mm, right: 5mm, top: 5mm, bottom: 9mm),
+    width: 210mm,
+    height: 297mm,
+    margin: (left: 10mm, right: 5mm, top: 5mm, bottom: 0mm),
     numbering: none,
   )[
 
@@ -193,6 +120,8 @@
 
     #set text(
       13pt,
+      top-edge: "ascender",
+      bottom-edge: "descender",
       font: (
         "GOST2304 Type B",
         "GOST type B",
@@ -204,16 +133,16 @@
 
     #grid(
       columns: (auto, auto),
-      rows: (1fr, auto),
+      rows: (1fr, 5mm),
 
       grid.cell(rowspan: 1, leftTable(left-table-config)),
       grid(
         columns: (1fr,),
-        rows: (1fr, 0.17fr),
+        rows: (1fr, footer-table-height),
         mainTable(main-table-config),
         footerTable(footer-table-config)
       ),
-      grid.cell(colspan: 2)[#right-label[Формат А4]]
+      grid.cell(colspan: 2, align: right)[Формат А4]
     )
   ]
 }
@@ -237,11 +166,7 @@
 
     let document = (
       code: data.code,
-      name-lines: if (data.name-lines != none) {
-        data.name-lines
-      } else {
-        name
-      },
+      name-lines: data.name-lines, 
       note: {str(data.pages) + " с."}
     )
 
@@ -256,14 +181,35 @@
 
     let document = (
       code: data.code,
-      name-lines: (data.name),
+      name-lines: data.name-lines,
       note: {"Формат " + data.format}
     )
 
     documents.push(document)
   }
 
-  // repr(documents)
+
+  let left-table-conf = (
+    left-doc-number: docs.data.left.code
+  )
+
+  let footer-table-conf = (
+    doc-number: "ГУИР КП 6-05-0612-02 023 ПЗ",
+    title: (
+      "Тема работы хз что написать",
+      "Секретный DeepSeek API",
+    ),
+    doc-type: "Ведомость курсового проекта",
+    developer:    docs.data.footer.developer,
+    reviewer:     docs.data.footer.reviewer,
+    norm-control: docs.data.footer.norm-control,
+    approver:     docs.data.footer.approver,
+    lit: "Т",
+    current-page: docs.data.footer.current-page,
+    total-pages:  docs.data.footer.total-pages,
+    department:   docs.data.footer.department,
+    group:        docs.data.footer.group,
+  )
 
 
   listOfDocuments(

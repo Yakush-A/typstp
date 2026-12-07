@@ -3,36 +3,56 @@ text:
     code: "ГУИР КП 6-05-0612-02 023 ПЗ"
     name-lines: 
       - "Пояснительная записка"
-    name: 
-      - "Пояснительная записка"
     pages: 50
 
 
 graphics:
   functional:
     code: "ГУИР.05061202.023.01"
-    name: 
+    name-lines: 
       - "Функциональная схема" 
       - "алгоритма, реализующего"
       - "программное средство"
     format: "А3"
+
   block-scheme:
     code: "ГУИР.05061202.023.02"
-    name: 
+    name-lines: 
       - "Блок схема алгоритма"
       - "реализующего программное"
       - "средство"
     format: "А3"
+    
   comparison:
     code: "ГУИР.05061202.023.01 ПЛ"
-    name: 
+    name-lines: 
       - "Графики сравнения" 
       - "роизводительности процессоров"
     format: "А3"
+
   representation:
     code: "ГУИР.05061202.023.02 ПЛ"
-    name: 
+    name-lines: 
       - "Графическое представление"
       - "нагрузки на ядра процессоров"
     format: "А3"
+
+
+data:
+  footer:
+    code: "ГУИР КП 6-05-0612-02 023 ПЗ"
+    title-lines:
+      - "Тема работы хз что написать"
+      - "Секретный DeepSeek API"
+    developer: "Иванов"
+    reviewer: "Петров"
+    norm-control: "Котов"
+    approver: "Собак"
+    current-page: 50
+    total-pages: 50
+    department: "Кафедра ЭВМ"
+    group: "450501"
+
+  left:
+    code: "ГУИР.ГУИР.353503.023 ПЗ"
 

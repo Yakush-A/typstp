@@ -84,34 +84,18 @@
 
 #appendix(
   "обязательное",
+  "Перечень элементов",
+) <list-of-elements>
+
+#loe(
+  main-table-conf: (elements: none),
+  path("elements.yml")
+)
+
+#appendix(
+  "обязательное",
   "Ведомость документов",
 ) <list-of-documents>
 
-#let left-table-conf = (
-  left-doc-number: "ГУИР.ГУИР.353503.023 ПЗ",
-)
-
-#let footer-table-conf = (
-  doc-number: "ГУИР КП 6-05-0612-02 023 ПЗ",
-  title: (
-    "Тема работы хз что написать",
-    "Секретный DeepSeek API",
-  ),
-  doc-type: "Ведомость курсового проекта",
-  developer: "Иванов",
-  reviewer: "Петров",
-  norm-control: "Котов",
-  approver: "Собак",
-  lit: "Т",
-  current-page: "50",
-  total-pages: "50",
-  department: "Кафедра ЭВМ",
-  group: "450501",
-)
-
-#lod(
-  path("documents.yml"),
-  left-table-conf: left-table-conf,
-  footer-table-conf: footer-table-conf,
-)
+#lod(path("documents.yml"))
 
