@@ -158,34 +158,35 @@
 
   let documents = ()
 
-  if docs.text != none { 
-    documents.push((section-title: "Текстовые документы")) 
+  if docs.text != none {
+    documents.push((section-title: "Текстовые документы"))
+
+    for (doc, data) in docs.text {
+
+      let document = (
+        code: data.code,
+        name-lines: data.name-lines,
+        note: {str(data.pages) + " с."}
+      )
+
+      documents.push(document)
+
+    }
   }
 
-  for (doc, data) in docs.text {
+  if docs.graphics != none {
+    documents.push((section-title: "Графические документы"))
 
-    let document = (
-      code: data.code,
-      name-lines: data.name-lines, 
-      note: {str(data.pages) + " с."}
-    )
+    for (doc, data) in docs.graphics {
 
-    documents.push(document)
+      let document = (
+        code: data.code,
+        name-lines: data.name-lines,
+        note: {"Формат " + data.format}
+      )
 
-  }
-
-  if docs.text != none { 
-    documents.push((section-title: "Графические документы")) 
-  }
-  for (doc, data) in docs.graphics {
-
-    let document = (
-      code: data.code,
-      name-lines: data.name-lines,
-      note: {"Формат " + data.format}
-    )
-
-    documents.push(document)
+      documents.push(document)
+    }
   }
 
 
@@ -194,12 +195,9 @@
   )
 
   let footer-table-conf = (
-    doc-number: "ГУИР КП 6-05-0612-02 023 ПЗ",
-    title: (
-      "Тема работы хз что написать",
-      "Секретный DeepSeek API",
-    ),
-    doc-type: "Ведомость курсового проекта",
+    doc-number:   docs.data.footer.code,
+    title:        docs.data.footer.title-lines,
+    doc-type:     "Ведомость курсового проекта",
     developer:    docs.data.footer.developer,
     reviewer:     docs.data.footer.reviewer,
     norm-control: docs.data.footer.norm-control,
