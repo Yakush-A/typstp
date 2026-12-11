@@ -2,7 +2,6 @@
 
 #show: template.with(
   section-pagebreak: false,
-
 )
 
 = Цель работы
@@ -32,36 +31,18 @@
 подключаются конечные устройства.
 
 #figure(
-    table(
-        columns: (auto, 1fr, 1fr, 1fr, 1fr),
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr),
 
-        table.header(
-            [Параметры],
-            [USB 1.1],
-            [USB 2.0],
-            [USB 3.x],
-            [USB 4.0],
-        ),
+    table.header([Параметры], [USB 1.1], [USB 2.0], [USB 3.x], [USB 4.0]),
 
-        [Скорость],
-        [12 Мбит/с],
-        [480 Мбит/с],
-        [5-20 Гбит/с],
-        [до 40 Гбит/с],
+    [Скорость], [12 Мбит/с], [480 Мбит/с], [5-20 Гбит/с], [до 40 Гбит/с],
 
-        [Хост-контроллер],
-        [OHCI/UHCI],
-        [EHCI],
-        [xHCI],
-        [xHCI + TB],
+    [Хост-контроллер], [OHCI/UHCI], [EHCI], [xHCI], [xHCI + TB],
 
-        [Сигнальные линии],
-        [2 (D+, D-)],
-        [2 (D+, D-)],
-        [6(+SSTX, SSRX)],
-        [USB4/TB],
-    ),
-    caption: [Параметры шины],
+    [Сигнальные линии], [2 (D+, D-)], [2 (D+, D-)], [6(+SSTX, SSRX)], [USB4/TB],
+  ),
+  caption: [Параметры шины],
 )
 
 Ключевые понятия:
@@ -74,23 +55,22 @@
 == Механизмы низкоуровневого доступа в ОС
 
 #figure(
-    table(
-        columns: (auto, 1fr),
-        table.header[Интерфейс][Назначение],
+  table(
+    columns: (auto, 1fr),
+    table.header[Интерфейс][Назначение],
 
-        [sysfs (/sys/bus/usb/devices/)],
-        [Иерархия файлов с VID, PID, manufacturer, product, serial, конфигурациями],
+    [sysfs (/sys/bus/usb/devices/)],
+    [Иерархия файлов с VID, PID, manufacturer, product, serial, конфигурациями],
 
-        [libusb 1.0],
-        [Пользовательский доступ к USB: чтение дескрипторов, control transfers],
+    [libusb 1.0],
+    [Пользовательский доступ к USB: чтение дескрипторов, control transfers],
 
-        [libudev],
-        [Мониторинг hotplug-событий в реальном времени],
+    [libudev], [Мониторинг hotplug-событий в реальном времени],
 
-        [udisks2 (D-bus)],
-        [Безопасное извлечение, монтирование/размонтирование томов],
-    ),
-    caption: [Интерфейсы]
+    [udisks2 (D-bus)],
+    [Безопасное извлечение, монтирование/размонтирование томов],
+  ),
+  caption: [Интерфейсы],
 )
 
 = Описание варианта задания

@@ -1,4 +1,4 @@
-#import "constants.typ" : *
+#import "constants.typ": *
 
 // функция листинга файла
 #let source-text(path, name) = {
@@ -7,7 +7,7 @@
   // чтение содержимого файла
 
   let file-content = read(path)
-    // обрезка переносов строк в файле 
+    // обрезка переносов строк в файле
     .trim(at: end, "\n")
     .trim(at: start, "\n")
 
@@ -42,16 +42,15 @@
   // Нумерация - буква приложения
   numbering: (..nums) => {
     appendix-letters.at(
-      appendix-counter.get().first()
+      appendix-counter.get().first(),
     )
   },
-  supplement: [Приложение], 
+  supplement: [Приложение],
   // Никто этим не будет пользоваться, но это нужно для
   // ссылки на приложения
 
-  // Тут идет тело приложения, как было до этого 
+  // Тут идет тело приложения, как было до этого
   {
-
     // увеличение счетчика приложений (номер в массиве с буквами)
     appendix-counter.step()
 
@@ -60,8 +59,7 @@
     counter(figure.where(kind: table)).update(0)
     counter(math.equation).update(0)
 
-
-    // Полу-костыль, чтобы название приложения 
+    // Полу-костыль, чтобы название приложения
     // отличалось от того, что в содержании
     show heading: it => {
       align(center)[
@@ -76,9 +74,9 @@
       numbering: appendix-numbering,
     )[(#type) #name]
 
-    // Добавление подписи типа приложения и его названия 
+    // Добавление подписи типа приложения и его названия
     align(center)[ * (#type) \ #name * ]
-  }
+  },
 )
 
 // двухуровневая нумерация для перечислений
@@ -89,10 +87,13 @@
 #let abclist(..a) = {
   set enum(indent: 25mm, numbering: "1)")
 
-  let items = a.pos().enumerate().map(
-    ((idx,item)) => cyr-letters.at(idx) + ") " + item + parbreak()
-  )
-  parbreak()+items.join()
+  let items = a
+    .pos()
+    .enumerate()
+    .map(
+      ((idx, item)) => cyr-letters.at(idx) + ") " + item + parbreak(),
+    )
+  parbreak() + items.join()
 }
 
 // Функция создания перечня из 2.4.7
@@ -101,20 +102,19 @@
 // supplement - слово, которое будет указано перед перечнем, по дефолту "где",
 //              также возможны свои, условно [Здесь], либо none - без слова,
 //              каждый символ будет писаться с красной строки
-#let explanation(terms, supplement : [где]) = {
-  
-  // Если есть supplement строится grid 
+#let explanation(terms, supplement: [где]) = {
+  // Если есть supplement строится grid
   if supplement != none {
     set grid(
       columns: (auto, 1fr),
       column-gutter: 0.3em,
     )
 
-    // внешний grid для слова перед перечнем 
+    // внешний grid для слова перед перечнем
     grid(
       // "слово" ну блин я не знаю как это нормально назвать
       // в СТП буквально пишут "Перечень начинают со слова "где"
-      supplement, 
+      supplement,
 
       // Правая ячейка grid - список символов
       {
@@ -122,16 +122,18 @@
         // из собственно себя, тире и его расшифровки
         // типа [символ] [ -- расшифровка как абзац]
         // "[]" - клетка grid
-        terms.children
+        terms
+          .children
           .filter(x => x != [ ])
           .map(x => grid(
             { x.term + [ -- ] },
-            par(first-line-indent: 0pt)[#x.description]
-          )).join()
-      }
+            par(first-line-indent: 0pt)[#x.description],
+          ))
+          .join()
+      },
     )
     // Если нет слова - тупо оформляем как абзацы
-    // TODO: понять, что они имели в виду под 
+    // TODO: понять, что они имели в виду под
     // "Разрешается расшифровку начинать с обобщающих слов, после которых
     // следует ставить двоеточие, а каждый поясняемый символ начинать с красной
     // строки."
@@ -139,7 +141,8 @@
     // но с отступом 1.25см?
   } else {
     // символы опять мапятся только в сплошной абзац
-    terms.children
+    terms
+      .children
       .filter(x => x != [ ])
       .map(x => par(x.term + [ -- ] + x.description))
       .join()
@@ -150,7 +153,7 @@
 //
 // TODO: если получится, сделать возможность ссылаться на элементы
 #let abc-images(images) = grid(
-  // Количество столбцов - длина переданного массива 
+  // Количество столбцов - длина переданного массива
   columns: images.len(),
   column-gutter: 0.5em,
 
@@ -158,7 +161,8 @@
   ..images,
 
   // Нумерация каждого элемента "а", "б", ...
-  ..images.enumerate()
+  ..images
+    .enumerate()
     .map(x => x.first())
     .map(x => [
       #set text(
@@ -167,7 +171,7 @@
       )
       #cyr-letters.at(x)
     ]),
-  )
+)
 )
 
 // продолжение многостраничного рисунка на следующем листе (п. 2.5.6)
@@ -194,6 +198,6 @@
 #let eq(equation) = math.equation(
   numbering: none,
   block: true,
-  equation
+  equation,
 )
 

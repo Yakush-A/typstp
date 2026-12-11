@@ -1,10 +1,10 @@
-#import "@preview/typo-stp:0.2.1": *
+#import "@preview/typo-stp:0.3.0": *
 
 #show: template.with(
   word-like: true,
   // hyphenate: false,
   outline-title-16pt: true,
-  // TNR-math: true 
+  // TNR-math: true
 )
 
 #outline()

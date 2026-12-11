@@ -2,15 +2,15 @@
 // Взято у github.com/artemious3/bsuir_typst
 // -----------------------------------------
 
-#import "footer-tables.typ" : *
+#import "footer-tables.typ": *
 
 #let element(code, name, quantity, note) = {
   let cells = (
-      code,
-      left-cell(name),
-      str(quantity),
-      note
-    )
+    code,
+    left-cell(name),
+    str(quantity),
+    note,
+  )
   cells
 }
 
@@ -29,9 +29,7 @@
   let counted-rows = (297mm - 10mm - footer-table-height) / 8mm
   let total-rows = int(counted-rows)
 
-
-  let content = (
-  )
+  let content = ()
 
   if config.elements != none {
     for item in config.elements {
@@ -44,8 +42,6 @@
       }
     }
   }
-
-
 
   let used-rows = count-rows(..content)
   let remaining-rows = total-rows - used-rows
@@ -67,13 +63,13 @@
     table.header(
       cell(rowspan: 2, stroke: 2pt, text(size: 15pt)[Поз. \ обознач.]),
       cell(rowspan: 2, stroke: 2pt, text(size: 15pt)[Обозначение]),
-      cell(rowspan: 2, stroke: 2pt, text(size: 15pt)[#rotate(- 90deg)[Кол.]]),
+      cell(rowspan: 2, stroke: 2pt, text(size: 15pt)[#rotate(-90deg)[Кол.]]),
       cell(rowspan: 2, stroke: 2pt, text(size: 15pt)[Примечание]),
     ),
 
     ..content,
 
-    ..empty() * remaining-rows
+    ..empty() * remaining-rows,
   )
 }
 
@@ -95,7 +91,7 @@
     numbering: none,
   )[
 
-  
+
 
     #set text(
       13pt,
@@ -113,7 +109,7 @@
       rows: (1fr, auto),
 
       mainTable(main-table-config),
-      footerTable(footer-table-config)
+      footerTable(footer-table-config),
       // footerTableSmall(footer-table-config)
     )
   ]
@@ -133,23 +129,21 @@
       "Тема работы хз что написать",
       "Секретный DeepSeek API",
     ),
-    doc-type:     "Перечень элементов",
-    developer:    file.data.footer.developer,
-    reviewer:     file.data.footer.reviewer,
+    doc-type: "Перечень элементов",
+    developer: file.data.footer.developer,
+    reviewer: file.data.footer.reviewer,
     norm-control: file.data.footer.norm-control,
-    approver:     file.data.footer.approver,
+    approver: file.data.footer.approver,
     lit: "Т",
     current-page: 1,
-    total-pages:  1,
-    department:   file.data.footer.department,
-    group:        file.data.footer.group,
+    total-pages: 1,
+    department: file.data.footer.department,
+    group: file.data.footer.group,
   )
-
 
   listOfElements(
-    main-table-config:    main-table-conf,
-    footer-table-config:  footer-table-conf,
+    main-table-config: main-table-conf,
+    footer-table-config: footer-table-conf,
   )
-
 }
 

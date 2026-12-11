@@ -9,7 +9,7 @@
 
 #let right-label(content) = align(
   right,
-  pad(right: 10pt, top: 3pt, text(size: 12pt, content))
+  pad(right: 10pt, top: 3pt, text(size: 12pt, content)),
 )
 
 #let empty() = {
@@ -41,7 +41,7 @@
 
 #let footerTable(config) = {
   text(
-    size: 10pt, 
+    size: 10pt,
 
     table(
       columns: (7mm, 10mm, 23mm, 15mm, 10mm, 70mm, 5mm, 5mm, 5mm, 15mm, 20mm),
@@ -66,45 +66,50 @@
       [Изм.], [Лист], [№ докум.], [Подп.], [Дата],
       //row
 
-      cell(colspan: 2, left-footer-cell[Разраб.]), 
-      left-footer-cell[#config.developer], 
-      [], 
-      [], 
-      cell(rowspan: 5, text(size: 10pt, [#upper(config.title.join(linebreak())) \ #text(size:12pt)[#config.doc-type]])), 
-      cell(colspan: 3)[Лит.], 
-      [Лист], 
+      cell(colspan: 2, left-footer-cell[Разраб.]),
+      left-footer-cell[#config.developer],
+      [],
+      [],
+      cell(rowspan: 5, text(size: 10pt, [#upper(config.title.join(
+          linebreak(),
+        )) \ #text(size: 12pt)[#config.doc-type]])),
+      cell(colspan: 3)[Лит.],
+      [Лист],
       [Листов],
       //row
 
-      cell(colspan: 2, left-footer-cell[Пров.]), 
-      left-footer-cell[#config.reviewer], 
-      [], 
-      [], 
-      [], 
-      [#config.lit], 
-      [], 
-      [#config.current-page], 
+      cell(colspan: 2, left-footer-cell[Пров.]),
+      left-footer-cell[#config.reviewer],
+      [],
+      [],
+      [],
+      [#config.lit],
+      [],
+      [#config.current-page],
       [#config.total-pages],
       //row
 
-      cell(colspan: 2, left-footer-cell[Т.контр.]), 
-      [], 
-      [], 
-      [], 
-      cell(colspan: 5, rowspan: 3, text(size: 12pt, [#config.department, \ гр. #config.group])),
+      cell(colspan: 2, left-footer-cell[Т.контр.]),
+      [],
+      [],
+      [],
+      cell(colspan: 5, rowspan: 3, text(
+        size: 12pt,
+        [#config.department, \ гр. #config.group],
+      )),
       //row
 
-      cell(colspan: 2, left-footer-cell[Н.контр.]), 
-      left-footer-cell[#config.norm-control], 
-      [], 
+      cell(colspan: 2, left-footer-cell[Н.контр.]),
+      left-footer-cell[#config.norm-control],
+      [],
       [],
       //row
 
-      cell(colspan: 2, left-footer-cell[Утв.]), 
-      left-footer-cell[#config.approver], 
-      [], 
+      cell(colspan: 2, left-footer-cell[Утв.]),
+      left-footer-cell[#config.approver],
       [],
-    )
+      [],
+    ),
   )
 }
 
@@ -112,7 +117,7 @@
 
 #let footerTableShort(config) = {
   text(
-    size: 10pt, 
+    size: 10pt,
 
     table(
       columns: (7mm, 10mm, 23mm, 15mm, 10mm, 110mm, 10mm),
@@ -127,26 +132,25 @@
         }
       },
 
-
       [], [], [], [], [],
       cell(
-        colspan: 1, 
-        rowspan: 3, 
+        colspan: 1,
+        rowspan: 3,
         text(
-          size: 20pt, 
-          [#config.doc-number]
-        )
+          size: 20pt,
+          [#config.doc-number],
+        ),
       ),
 
       cell(
         inset: 0pt,
-        colspan: 1, 
-        rowspan: 3, 
+        colspan: 1,
+        rowspan: 3,
         grid(
           rows: (7mm, 8mm),
-          columns: (10mm),
+          columns: 10mm,
           stroke: (y: 2pt),
-          
+
           [Лист],
           [#config.current-page]
         ),
@@ -158,7 +162,7 @@
 
       [Изм.], [Лист], [№ докум.], [Подп.], [Дата],
       //row
-    )
+    ),
   )
 }
 

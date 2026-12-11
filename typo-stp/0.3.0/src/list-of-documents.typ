@@ -11,10 +11,7 @@
     let code-cell = if i == 0 { left-cell[#code] } else { [] }
     let note-cell = if i == 0 { note } else { [] }
 
-    cells += ([],
-    code-cell,
-    left-cell[#line],
-    note-cell)
+    cells += ([], code-cell, left-cell[#line], note-cell)
   }
   cells
 }
@@ -91,7 +88,7 @@
     stroke: (x, y) => {
       if x in (0, 1, 2) {
         (left: 2pt, right: 1pt, top: 1pt, bottom: 1pt)
-      } else if x == 3{
+      } else if x == 3 {
         (left: 2pt, right: 2pt, top: 1pt, bottom: 1pt)
       } else {
         1pt
@@ -116,7 +113,7 @@
     numbering: none,
   )[
 
-  
+
 
     #set text(
       13pt,
@@ -140,9 +137,9 @@
         columns: (1fr,),
         rows: (1fr, footer-table-height),
         mainTable(main-table-config),
-        footerTable(footer-table-config)
+        footerTable(footer-table-config),
       ),
-      grid.cell(colspan: 2, align: right)[Формат А4]
+      grid.cell(colspan: 2, align: right)[Формат А4],
     )
   ]
 }
@@ -162,15 +159,13 @@
     documents.push((section-title: "Текстовые документы"))
 
     for (doc, data) in docs.text {
-
       let document = (
         code: data.code,
         name-lines: data.name-lines,
-        note: {str(data.pages) + " с."}
+        note: { str(data.pages) + " с." },
       )
 
       documents.push(document)
-
     }
   }
 
@@ -178,44 +173,40 @@
     documents.push((section-title: "Графические документы"))
 
     for (doc, data) in docs.graphics {
-
       let document = (
         code: data.code,
         name-lines: data.name-lines,
-        note: {"Формат " + data.format}
+        note: { "Формат " + data.format },
       )
 
       documents.push(document)
     }
   }
 
-
   let left-table-conf = (
-    left-doc-number: docs.data.left.code
+    left-doc-number: docs.data.left.code,
   )
 
   let footer-table-conf = (
-    doc-number:   docs.data.footer.code,
-    title:        docs.data.footer.title-lines,
-    doc-type:     "Ведомость курсового проекта",
-    developer:    docs.data.footer.developer,
-    reviewer:     docs.data.footer.reviewer,
+    doc-number: docs.data.footer.code,
+    title: docs.data.footer.title-lines,
+    doc-type: "Ведомость курсового проекта",
+    developer: docs.data.footer.developer,
+    reviewer: docs.data.footer.reviewer,
     norm-control: docs.data.footer.norm-control,
-    approver:     docs.data.footer.approver,
+    approver: docs.data.footer.approver,
     lit: "Т",
     current-page: docs.data.footer.current-page,
-    total-pages:  docs.data.footer.total-pages,
-    department:   docs.data.footer.department,
-    group:        docs.data.footer.group,
+    total-pages: docs.data.footer.total-pages,
+    department: docs.data.footer.department,
+    group: docs.data.footer.group,
   )
-
 
   listOfDocuments(
     main-table-config: (documents: documents),
     left-table-config: left-table-conf,
     footer-table-config: footer-table-conf,
   )
-
 }
 
 
