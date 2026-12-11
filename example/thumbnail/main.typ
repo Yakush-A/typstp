@@ -1,4 +1,4 @@
-#import "@preview/typo-stp:0.2.1": *
+#import "@preview/typo-stp:0.3.0": *
 
 #show: template
 

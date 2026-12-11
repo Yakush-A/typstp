@@ -402,7 +402,7 @@
 
   // разделитель "тире" (которое n-dash) из 2.5.5
   #set figure.caption(
-    separator: [ -- ],
+    separator: [--],
   )
 
   // настройки для рисунков (иллюстраций)
@@ -452,7 +452,7 @@
 
   // добавление к таблице номера в специальном формате
   #show figure.where(kind: table): it => {
-    v(line-height, weak: true)
+    v(line-height + right-leading, weak: true)
 
     // обнуление счетчика шапок таблиц
     table-headers-counter.update(0)
@@ -478,6 +478,7 @@
     table(
       fill: none,
       stroke: 0pt,
+      inset: (bottom: 0pt),
 
       // Просто заберите у меня Typst, это закончится плохо
       //
@@ -485,9 +486,11 @@
       // разные хедеры в начале таблицы и в ее продолжении сделать
       // нельзя. По-факту мы сейчас делаем так, чтобы у таблицы
       // сверху хедера на ее продолжении писалось "Продолжение таблицы X".
-      // Я это делаю через счетчик со своим .display()
       table.header(
         [
+          // Т.к. название находится в новой таблице, убираем отступ до него
+          #v(- right-leading)
+
           // при создании этого хедера увеличиваем счетчик:
           // 1 = первый хедер => начало таблицы
           // 2 => продолжение
@@ -495,9 +498,19 @@
 
           // Отключение переносов для хедера
           #set text(hyphenate: false)
-          // Отключение растягивания текста по ширине и отключение
-          // абзацев для хедера
-          #set par(first-line-indent: 0pt, justify: false)
+
+          // Выступающая часть "Таблица X --"
+          #let hanging-part = {
+            it.caption.supplement + table-numbering + it.caption.separator
+          }
+
+          #set par(
+            // Выступающая часть будет выступать за счет настройки абзаца
+            // а не как было в 0.2.1 и ранее через grid()
+            hanging-indent: measure(hanging-part).width + 4pt,
+            first-line-indent: 0pt,
+            justify: false,
+          )
 
           #context {
             // Если насчитывается более одного хедера т.е.
@@ -506,24 +519,7 @@
             if table-headers-counter.get().first() > 1 {
               align(left)[Продолжение таблицы #table-numbering]
             } else {
-              // Для первого хедера добавляем название таблицы
-              grid(
-                columns: (auto, 1fr),
-                column-gutter: 0.3em,
-
-                // Таблица и ее номер
-                box({
-                  it.caption.supplement
-                  [ ]
-                  table-numbering
-                  it.caption.separator
-                }),
-
-                // собственно текст названия таблицы
-                align(left)[
-                  #it.caption.body
-                ],
-              )
+              align(left, hanging-part + [ ] + it.caption.body)
             }
           }
           #if (not word-like) { v(-right-leading) }
