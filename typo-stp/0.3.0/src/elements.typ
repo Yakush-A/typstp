@@ -15,6 +15,14 @@
   // т.к. Times - не шрифт для формул 
   TNR-math: false,
 
+  // разрыв страницы перед новым разделом
+  // (некоторые преподаватели разрешают не ставить в отчетах)
+  section-pagebreak: true,
+ 
+  // Размер шрифта исходного текста
+  source-text-font-size: 12pt,
+
+
   body
 ) = [
 
@@ -172,15 +180,14 @@
     counter(math.equation).update(0)
 
     // добавление разрыва страницы (2.2.6) 
-    // 
-    // upper т.к. в тексте название д.б.
-    // в верхнем регистре, а в содержании
-    // в как обычный текст
-    // т.е. в документе названия разделов писать по 
+    if section-pagebreak { pagebreak() }
+
+    // upper т.к. в тексте название д.б. в верхнем регистре, а в содержании
+    // в как обычный текст т.е. в документе названия разделов писать по 
     // правилам, условно "Введение", "Обзор литературы"
     // будут отображаться как "ВВЕДЕНИЕ", "ОБЗОР ЛИТЕРАТУРЫ",
     // а в содержании все еще будут в исходном виде
-    pagebreak() + upper(it)
+    upper(it)
 
   } 
 
@@ -329,6 +336,8 @@
     // Каждый outline.entry будет отрисовываться отдельно, 
     // чтобы не залазить на номер страницы справа
     show outline.entry: it => {
+      set grid.cell(breakable: false)
+      
       // Ссылка, чтобы можно было в пдфке кликнуть по тексту в содержании
       // и перейти к элементу
       link(
@@ -441,7 +450,7 @@
   #show figure.caption.where(kind: table): set align(left)
   #show figure.where(kind: table): set figure(
     supplement: "Таблица",
-    gap: 1em,
+    gap: 0em,
   )
 
   // добавление к таблице номера в специальном формате
@@ -475,7 +484,7 @@
       fill: none,
       stroke: 0pt,
 
-      // Просто заберите у меня typst, это закончится плохо
+      // Просто заберите у меня Typst, это закончится плохо
       //
       // Т.к. хедер у таблицы просчитывается только при создании,
       // разные хедеры в начале таблицы и в ее продолжении сделать
@@ -685,13 +694,16 @@
     number-align: right + bottom,
   )
 
+  #let alpha-re = regex("[\p{Latin}\p{Cyrillic}\p{Greek}]")
+
   #show math.equation: set text(
-    font: if (TNR-math) { (
-      main-font,
-      "Tex Gyre Termes Math"
-    )} else {(
-      "TeX Gyre Termes Math"
-    )},
+    font: (
+      (name: "Times New Roman", covers: alpha-re),
+
+      "TeX Gyre Termes Math",
+      "XITS Math",
+    ),
+
     fallback: true
   )
 
@@ -710,6 +722,8 @@
   // уже от того, кто пишет работу
 
   #show math.equation: it => {
+    show regex("\p{Greek}"): math.upright
+
     // Десятичный разделитель
     show regex("^\d+\.\d+$"): num => {
 
@@ -722,6 +736,7 @@
 
   #show raw: set text(
     font: source-text-font,
+    size: source-text-font-size,
   )
 
   #show raw.where(block: true): it => {
