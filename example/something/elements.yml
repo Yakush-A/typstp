@@ -1,0 +1,42 @@
+elements:
+  condensators:
+    - code: "C1"
+      name: "Чип танталовый В-6,3 В 10 мкФ ± 20 %"
+      quantity: 1
+      note: "Epcos"
+
+    - code: "C2, C3"
+      name: "Чип керамический 1206-Y5V-0,1 мкФ ±80 – 20%"
+      quantity: 2
+      note: "Epcos"
+
+    - code: "C4...C17"
+      name: "Чип керамический В-6,3 В 10 мкФ ± 20 %"
+      quantity: 1
+      note: "Epcos"
+
+    - code: "C2, C3"
+      name: "Чип танталовый C-6.3 В мкФ ±80 – 20%"
+      quantity: 2
+      note: "Epcos"
+
+  microschemes:
+
+
+
+
+
+
+data:
+  footer:
+    code: "ГУИР КП 6-05-0612-02 023 ПЗ"
+    title-lines:
+      - "Тема работы хз что написать"
+      - "Секретный DeepSeek API"
+    developer: "Иванов"
+    reviewer: "Петров"
+    norm-control: "Котов"
+    approver: "Собак"
+    department: "ЭВМ"
+    group: "450501"
+

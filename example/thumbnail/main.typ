@@ -1,4 +1,4 @@
-#import "@preview/typo-stp:0.2.1": *
+#import "@preview/typo-stp:0.3.0": *
 
 #show: template
 
@@ -38,8 +38,6 @@ $ K = F C^2 $
   table(
     columns: (1fr, 1fr, 1fr),
     table.header([Шаблон Typst], [СТП БГУИР], [Версия шаблона]),
-    [Да],
-    [Почти],
-    [0.2.1],
+    [Да], [Почти], [0.2.1],
   ),
 )

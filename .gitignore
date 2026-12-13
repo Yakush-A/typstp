@@ -1,4 +1,17 @@
+# compiled PDFs
+
 *.pdf
+
+
+# JetBrains
+
 .idea/
 target/
+
+
+# docs 
+
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
 
