@@ -402,7 +402,7 @@
 
   // разделитель "тире" (которое n-dash) из 2.5.5
   #set figure.caption(
-    separator: [--],
+    separator: [ -- ],
   )
 
   // настройки для рисунков (иллюстраций)
@@ -501,7 +501,7 @@
 
           // Выступающая часть "Таблица X --"
           #let hanging-part = {
-            it.caption.supplement + table-numbering + it.caption.separator
+            it.caption.supplement + table-numbering + [--]          
           }
 
           #set par(
